@@ -88,9 +88,9 @@ export const undergraduateResearchers: Person[] = [
     researchInterests: 'Environmental Chemistry, Biogeochemistry, Environmental Remote Sensing, Earth System Data Analysis',
     email: 'nhye03@khu.ac.kr',
     photo: {
-      src: '/images/people/sohyeon-kim-600.webp',
-      srcSet: '/images/people/sohyeon-kim-600.webp 600w, /images/people/sohyeon-kim-951.webp 951w',
-      alt: 'Sohyeon Kim의 증명사진. 흰 바탕 앞에서 검은 재킷을 입고 있다.',
+      src: '/images/people/sohyeon-kim-photo-600.webp',
+      srcSet: '/images/people/sohyeon-kim-photo-600.webp 600w, /images/people/sohyeon-kim-photo-1174.webp 1174w',
+      alt: 'Sohyeon Kim의 사진. 구름 낀 하늘과 바다가 보이는 산 정상의 바위 위에서 분홍색 상의를 입고 서 있다.',
     },
   },
   {

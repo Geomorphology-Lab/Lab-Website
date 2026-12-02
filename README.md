@@ -1,6 +1,6 @@
-# geomorphology-lab.github.io
+# Geomorphology Lab Website
 
-**경희대학교 지형학 연구실(Geomorphology Lab, Kyung Hee University)** 랩 홈페이지입니다.
+**경희대학교 지형학 실험실(Geomorphology Lab, Kyung Hee University)** 랩 홈페이지입니다.
 
 유지/보수 중 문제가 생기면 2026-2학기 학부연구생 김소현(010-5729-1044, nhye03@snu.ac.kr)으로 언제든 편히 연락주세요! 성심성의껏 도와드리겠습니다 ୧(`꒳´* )ว𓈒𓏸
 

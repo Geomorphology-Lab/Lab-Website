@@ -101,7 +101,8 @@ export const undergraduateResearchers: Person[] = [
     researchInterests: 'Remote sensing, 3D Modeling',
     email: 'ichbin.shiny@khu.ac.kr',
     photo: {
-      src: '/images/people/yebin-shin-448.webp',
+      src: '/images/people/yebin-shin-photo-480.webp',
+      srcSet: '/images/people/yebin-shin-photo-480.webp 480w, /images/people/yebin-shin-photo-645.webp 645w',
       alt: 'Yebin Shin의 사진. 숲과 호수가 내려다보이는 바위 언덕에서 검은 옷을 입고 서 있다.',
     },
   },

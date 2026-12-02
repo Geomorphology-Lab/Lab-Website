@@ -99,6 +99,7 @@ export const undergraduateResearchers: Person[] = [
     affiliation: 'Department of Geography, Kyung Hee University',
     ko: { name: '신예빈', position: '학부연구생', affiliation: '경희대학교 지리학과' },
     researchInterests: 'Remote sensing, 3D Modeling',
+    email: 'ichbin.shiny@khu.ac.kr',
     photo: {
       src: '/images/people/yebin-shin-448.webp',
       alt: 'Yebin Shin의 사진. 숲과 호수가 내려다보이는 바위 언덕에서 검은 옷을 입고 서 있다.',

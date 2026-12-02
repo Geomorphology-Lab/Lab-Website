@@ -88,8 +88,10 @@ export const undergraduateResearchers: Person[] = [
     researchInterests: 'Environmental Chemistry, Biogeochemistry, Environmental Remote Sensing, Earth System Data Analysis',
     email: 'nhye03@khu.ac.kr',
     photo: {
-      src: '/images/people/sohyeon-kim-photo-600.webp',
-      srcSet: '/images/people/sohyeon-kim-photo-600.webp 600w, /images/people/sohyeon-kim-photo-1174.webp 1174w',
+      src: '/images/people/sohyeon-kim-photo2-600.webp',
+      srcSet: '/images/people/sohyeon-kim-photo2-600.webp 600w, /images/people/sohyeon-kim-photo2-1078.webp 1078w',
+      // the whole photo, uncropped (not fitted into the 4:5 frame)
+      fit: 'contain',
       alt: 'Sohyeon Kim의 사진. 구름 낀 하늘과 바다가 보이는 산 정상의 바위 위에서 분홍색 상의를 입고 서 있다.',
     },
   },

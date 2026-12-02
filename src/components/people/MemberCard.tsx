@@ -18,7 +18,8 @@ export function MemberCard({ person: base }: { person: Person }) {
   return (
     <article className="group flex h-full flex-col gap-5 border border-line p-5 transition-colors duration-500 hover:border-line-strong min-[24rem]:flex-row min-[24rem]:gap-6 md:p-6">
       <div className="w-[7.5rem] shrink-0 sm:w-36 xl:w-[10.5rem]">
-        <MediaFrame image={person.photo} aspect="aspect-[4/5]" variant="portrait" className="w-full" still />
+        {/* fit: 'contain' shows the whole photo at its own proportions (no crop); otherwise a 4:5 frame */}
+        <MediaFrame image={person.photo} aspect={person.photo?.fit === 'contain' ? '' : 'aspect-[4/5]'} variant="portrait" className="w-full" still />
       </div>
       <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
         <h3 lang={isKorean(person.name) ? 'ko' : 'en'} className="lang-swap text-[calc(1.125rem_+_4pt)] leading-snug font-semibold text-fg md:text-[calc(1.25rem_+_4pt)]">{person.name}</h3>

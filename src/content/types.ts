@@ -115,6 +115,8 @@ export interface PrincipalInvestigator extends Omit<Person, 'position' | 'resear
   biography?: string[]
   education: EducationEntry[]
   career: string[]
+  /** Small field photos shown with the portrait (three work best) */
+  gallery?: ImageRef[]
   /** Korean version (Korean mode): name, education and career; fields left out stay English */
   piKo?: { name?: string; education?: EducationEntry[]; career?: string[] }
 }

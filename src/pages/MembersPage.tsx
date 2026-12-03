@@ -81,9 +81,9 @@ export default function MembersPage() {
           <section aria-labelledby="pi-title" className="pt-10 pb-16 md:pt-14 md:pb-24">
             <p className="eyebrow mb-10">Principal Investigator</p>
 
-            {/* Upper row: portrait and identification (sizes in index.css, .pi-*).
-                PC: the details sit beside the portrait in two spaced groups (name + title, email + buttons);
-                the field photos have their own row below. Mobile and tablet: the field photos sit beside the portrait. */}
+            {/* Upper row: portrait (+ field photos) and identification (sizes in index.css, .pi-*).
+                PC: two spaced groups of details (name + title, email + buttons), then the three field photos lined up with
+                the portrait's bottom edge. Mobile and tablet: the field photos sit beside the portrait. */}
             <div className="pi-head flex flex-col gap-8 lg:flex-row">
               <div className={`pi-media ${gallery.length ? 'has-gallery' : ''}`}>
                 <div className="pi-photo shrink-0">
@@ -133,21 +133,15 @@ export default function MembersPage() {
                     </div>
                   )}
                 </div>
+                {gallery.length > 0 && (
+                  <ul className="pi-gallery-row">
+                    {gallery.map((g) => (
+                      <li key={g.src}><img src={g.src} srcSet={g.srcSet} alt={g.alt} loading="lazy" decoding="async" /></li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
-
-            {/* PC: the field photos as their own row with a small label, between the details and the academic information
-                (mobile and tablet show them beside the portrait instead) */}
-            {gallery.length > 0 && (
-              <div className="pi-field">
-                <p className="eyebrow mb-4 text-fg-subtle">In the Field</p>
-                <ul>
-                  {gallery.map((g) => (
-                    <li key={g.src}><img src={g.src} srcSet={g.srcSet} alt={g.alt} loading="lazy" decoding="async" /></li>
-                  ))}
-                </ul>
-              </div>
-            )}
 
             {/* Lower row: academic information across the full content width */}
             <dl className="mt-14 grid gap-x-12 gap-y-12 border-t border-line pt-12 md:grid-cols-2">

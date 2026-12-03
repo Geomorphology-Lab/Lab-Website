@@ -81,9 +81,10 @@ export default function MembersPage() {
           <section aria-labelledby="pi-title" className="pt-10 pb-16 md:pt-14 md:pb-24">
             <p className="eyebrow mb-10">Principal Investigator</p>
 
-            {/* Upper row: portrait (+ field photos) and identification (sizes in index.css, .pi-*).
-                PC: two spaced groups of details (name + title, email + buttons), then the three field photos lined up with
-                the portrait's bottom edge. Mobile and tablet: the field photos sit beside the portrait. */}
+            {/* Upper row: portrait (+ field photos) and identification.
+                PC: the details sit at the top, the three field photos below them, lined up with the portrait's bottom edge;
+                the whole row keeps the same proportions at every width (sizes in index.css, .pi-*).
+                Mobile and tablet: the field photos form a narrow strip beside the portrait. */}
             <div className="pi-head flex flex-col gap-8 lg:flex-row">
               <div className={`pi-media ${gallery.length ? 'has-gallery' : ''}`}>
                 <div className="pi-photo shrink-0">

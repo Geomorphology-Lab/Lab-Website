@@ -60,6 +60,7 @@ export default function MembersPage() {
   const piName = pick(lang, pi.name, pi.piKo?.name)
   const education = pick(lang, pi.education, pi.piKo?.education)
   const career = pick(lang, pi.career, pi.piKo?.career)
+  const gallery = pi.gallery ?? []
   // Also react when the link is followed while already on this page (even to the same address)
   useEffect(() => {
     const t = tabFromHash(hash)
@@ -80,54 +81,65 @@ export default function MembersPage() {
           <section aria-labelledby="pi-title" className="pt-10 pb-16 md:pt-14 md:pb-24">
             <p className="eyebrow mb-10">Principal Investigator</p>
 
-            {/* Upper row: portrait + identification */}
-            <div className="flex flex-col gap-8 md:flex-row md:items-center md:gap-12 lg:gap-16">
-              <div className="pi-photo shrink-0">
-                <MediaFrame image={pi.photo} aspect="aspect-[4/5]" variant="portrait" eager />
-              </div>
-              <div className="min-w-0">
-                <h2 id="pi-title" lang={piName.lang} className={`lang-swap font-semibold ${piName.lang === 'ko' ? 'text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)]' : 'text-[clamp(2rem,1.5rem+1.95vw,3.125rem)]'}`}>{piName.value}</h2>
-                <p lang="en" className="mt-3 text-[1.0625rem] text-accent">{pi.affiliation}</p>
-                {pi.email && (
-                  <p className="mt-5 flex items-start gap-2.5 text-sm text-fg-muted">
-                    <MailIcon className="mt-0.5 size-4 shrink-0 text-fg-subtle" />
-                    <EmailText value={pi.email} />
-                  </p>
-                )}
-                {pi.scholarUrl && (
-                  <div>
-                  <a
-                    href={pi.scholarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex min-h-11 items-center gap-2 border border-accent/60 px-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink-900"
-                  >
-                    Google Scholar
-                    <ArrowUpRight className="size-4" />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                  </div>
-                )}
-                {pi.cvUrl && (
-                  <div>
-                    <a
-                      href={pi.cvUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center gap-2 border border-accent/60 px-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink-900"
-                    >
-                      Download CV
-                      <ArrowUpRight className="size-4" />
-                      <span className="sr-only">(PDF, opens in a new tab)</span>
-                    </a>
-                  </div>
-                )}
-                {pi.biography && pi.biography.length > 0 && (
-                  <div className="mt-8 max-w-2xl space-y-4 border-t border-line pt-8">
-                    {pi.biography.map((p, i) => (
-                      <p key={i} lang="ko" className="prose-body">{p}</p>
+            {/* Upper row: portrait (+ field photos) and identification.
+                PC: the details sit at the top, the three field photos below them, lined up with the portrait's bottom edge;
+                the whole row keeps the same proportions at every width (sizes in index.css, .pi-*).
+                Mobile and tablet: the field photos form a narrow strip beside the portrait. */}
+            <div className="pi-head flex flex-col gap-8 lg:flex-row">
+              <div className={`pi-media ${gallery.length ? 'has-gallery' : ''}`}>
+                <div className="pi-photo shrink-0">
+                  <MediaFrame image={pi.photo} aspect="aspect-[4/5]" variant="portrait" eager />
+                </div>
+                {gallery.length > 0 && (
+                  <ul className="pi-gallery-side" aria-hidden="true">
+                    {gallery.map((g) => (
+                      <li key={g.src}><img src={g.src} alt="" loading="lazy" decoding="async" /></li>
                     ))}
-                  </div>
+                  </ul>
+                )}
+              </div>
+              <div className="pi-info min-w-0">
+                <div>
+                  <h2 id="pi-title" lang={piName.lang} className={`pi-name lang-swap font-semibold ${piName.lang === 'ko' ? 'text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)]' : 'text-[clamp(2rem,1.5rem+1.95vw,3.125rem)]'}`}>{piName.value}</h2>
+                  <p lang="en" className="pi-affil mt-3 text-[1.0625rem] text-accent">{pi.affiliation}</p>
+                  {pi.email && (
+                    <p className="pi-email mt-5 flex items-start gap-2.5 text-sm text-fg-muted">
+                      <MailIcon className="mt-0.5 size-4 shrink-0 text-fg-subtle" />
+                      <EmailText value={pi.email} />
+                    </p>
+                  )}
+                  {(pi.scholarUrl || pi.cvUrl) && (
+                    <div className="pi-links mt-6 flex flex-col items-start gap-3 lg:flex-row lg:flex-wrap">
+                      {pi.scholarUrl && (
+                        <a href={pi.scholarUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 border border-accent/60 px-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink-900">
+                          Google Scholar
+                          <ArrowUpRight className="size-4" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      )}
+                      {pi.cvUrl && (
+                        <a href={pi.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 border border-accent/60 px-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink-900">
+                          Download CV
+                          <ArrowUpRight className="size-4" />
+                          <span className="sr-only">(PDF, opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                  {pi.biography && pi.biography.length > 0 && (
+                    <div className="mt-8 max-w-2xl space-y-4 border-t border-line pt-8">
+                      {pi.biography.map((p, i) => (
+                        <p key={i} lang="ko" className="prose-body">{p}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                {gallery.length > 0 && (
+                  <ul className="pi-gallery-row">
+                    {gallery.map((g) => (
+                      <li key={g.src}><img src={g.src} srcSet={g.srcSet} alt={g.alt} loading="lazy" decoding="async" /></li>
+                    ))}
+                  </ul>
                 )}
               </div>
             </div>

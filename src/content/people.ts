@@ -13,6 +13,12 @@ export const principalInvestigator: PrincipalInvestigator = {
     srcSet: '/images/people/pi-ara-jeong-600.webp 600w, /images/people/pi-ara-jeong-1000.webp 1000w',
     alt: 'Ara Jeong 교수의 프로필 사진. 회색 배경 앞에서 흰 셔츠를 입고 있다.',
   },
+  /** Field photos beside the portrait (PC: a row of three under the details; mobile: a strip next to the portrait) */
+  gallery: [
+    { src: '/images/people/pi-field-01-519.webp', alt: '도시가 내려다보이는 사막 언덕에서 큰 사와로 선인장 옆에 서 있는 모습' },
+    { src: '/images/people/pi-field-02-640.webp', alt: '푸른 하늘 아래 사막 관목 사이의 메마른 하천 바닥을 걷는 모습' },
+    { src: '/images/people/pi-field-03-900.webp', alt: '넓은 모래 언덕의 비탈에 앉아 있는 모습' },
+  ],
   education: [
     {
       degree: 'Ph.D.',

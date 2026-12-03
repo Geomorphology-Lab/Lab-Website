@@ -422,8 +422,8 @@ html[data-swapping] .lang-swap { animation: lang-swap-in 0.5s var(--ease-out-sof
   .pi-links a { min-height: calc(44 * var(--u)); padding-inline: calc(16 * var(--u)); gap: calc(8 * var(--u)); font-size: calc(14 * var(--u)); }
   .pi-gallery-row {
     display: grid;
-    grid-template-columns: repeat(3, calc(var(--pi-photo) * 1.25 / 3));
-    grid-auto-rows: calc(var(--pi-photo) * 1.25 / 3);
+    grid-template-columns: repeat(3, calc(120 * var(--u)));
+    grid-auto-rows: calc(120 * var(--u));
     gap: calc(12 * var(--u));
   }
 }

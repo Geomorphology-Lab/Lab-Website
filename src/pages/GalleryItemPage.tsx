@@ -24,6 +24,9 @@ export default function GalleryItemPage() {
           <h2 lang="ko" className="mt-6 max-w-4xl text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-snug font-semibold text-fg">
             {item.title.replace('\n', ' ')}
           </h2>
+          {item.body && (
+            <p lang="ko" className="prose-body mt-5 max-w-3xl">{item.body}</p>
+          )}
           <ul className="mt-10 flex flex-col items-center gap-8 md:mt-14 md:gap-12">
             {item.photos!.map((p, i) => (
               <li key={p.src} className="w-full text-center">

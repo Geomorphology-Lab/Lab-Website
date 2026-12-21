@@ -10,6 +10,46 @@ import type { NewsItem } from './types'
  */
 export const news: NewsItem[] = [
   {
+    id: 'kaqs-2026-fall',
+    title: '한국제4기학회-대한지질학회 고기후고해양 분과 공동 2026년 추계학술대회 참여 및 발표',
+    body: '생태수문환경연구실 구성원들 및 김효선 박사님과 한국제4기학회 참여하였습니다.',
+    image: {
+      src: '/images/gallery/kaqs-2026-fall-01-1600.webp',
+      srcSet: '/images/gallery/kaqs-2026-fall-01-960.webp 960w, /images/gallery/kaqs-2026-fall-01-1600.webp 1600w, /images/gallery/kaqs-2026-fall-01-2000.webp 2000w',
+      alt: '학술대회 현수막이 걸린 무대 앞에서 연구실 구성원과 참석자들이 나란히 선 단체 사진',
+    },
+    photos: [
+      {
+        src: '/images/gallery/kaqs-2026-fall-01-1600.webp',
+        srcSet: '/images/gallery/kaqs-2026-fall-01-960.webp 960w, /images/gallery/kaqs-2026-fall-01-1600.webp 1600w, /images/gallery/kaqs-2026-fall-01-2000.webp 2000w',
+        width: 2000,
+        height: 1500,
+        alt: '학술대회 현수막이 걸린 무대 앞에서 연구실 구성원과 참석자들이 나란히 선 단체 사진',
+      },
+      {
+        src: '/images/gallery/kaqs-2026-fall-02-1500.webp',
+        srcSet: '/images/gallery/kaqs-2026-fall-02-960.webp 960w, /images/gallery/kaqs-2026-fall-02-1500.webp 1500w',
+        width: 1500,
+        height: 2000,
+        alt: '같은 현수막 앞에서 구성원과 참석자들이 주먹을 쥐거나 브이를 하며 선 단체 사진',
+      },
+      {
+        src: '/images/gallery/kaqs-2026-fall-03-1400.webp',
+        srcSet: '/images/gallery/kaqs-2026-fall-03-960.webp 960w, /images/gallery/kaqs-2026-fall-03-1400.webp 1400w',
+        width: 1400,
+        height: 1050,
+        alt: '학술대회장 스크린에 발표 제목 슬라이드가 띄워져 있고 발표자가 무대 옆에서 발표하는 모습',
+      },
+      {
+        src: '/images/gallery/kaqs-2026-fall-04-1071.webp',
+        srcSet: '/images/gallery/kaqs-2026-fall-04-960.webp 960w, /images/gallery/kaqs-2026-fall-04-1071.webp 1071w',
+        width: 1071,
+        height: 1428,
+        alt: '벽걸이 화면의 슬라이드 옆에서 발표자가 마이크를 들고 발표하는 모습',
+      },
+    ],
+  },
+  {
     id: 'icamg-10',
     title: 'ICAMG-10(국제아시아해양지질학회) 참여 및 발표',
     image: {

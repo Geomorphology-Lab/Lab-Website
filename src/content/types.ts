@@ -169,6 +169,8 @@ export interface NewsItem {
   image?: ImageRef
   /** Photographs shown one after another on the item's own page (/news/<id>); the thumbnail then gets a "+" mark */
   photos?: GalleryPhoto[]
+  /** Short text shown under the title on the item's photo page (optional) */
+  body?: string
   link?: string
 }
 
